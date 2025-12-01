@@ -1,10 +1,11 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime
+from sqlalchemy import Column, Integer, String, Float, DateTime, create_engine
 from datetime import datetime
-from .database import Base
+from .database import Base, SQLALCHEMY_DATABASE_URL
 from .config import PG_DSN
-from sqlalchemy.ext.asyncio import create_async_engine
+#from sqlalchemy.ext.asyncio import create_async_engine
 
-engine = create_async_engine(PG_DSN)
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
+#engine = create_async_engine(PG_DSN)
 
 class Advertisement(Base):
     __tablename__ = "advertisements"

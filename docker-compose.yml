@@ -18,8 +18,8 @@ services:
   db:
     image: postgres:13
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=aeg19802402
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
       # задаем имя базы, которое ждет web
       - POSTGRES_DB=postgres
     volumes:
